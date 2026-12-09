@@ -1,44 +1,40 @@
 /*
   Marta Pereira da Costa — EPK
   Todo o conteúdo da página está neste ficheiro. Para alterar um texto, muda-o aqui.
-  Fonte: "EPK (template)_editavel.docx" (Drive) e pasta "Fotos MPC_EPK", lidos a 06/12/2026.
+  Fonte: "EPK (template)_editavel.docx" (Drive, relido a 09/12/2026), pasta "Fotos MPC_EPK",
+  documento "PRESS QUOTES" e respostas da Marta de 09/12/2026.
   - en: tradução da Addon.is, por aprovar pela Marta.
   - pt: texto do documento da Marta, só com duas gralhas corrigidas (assinaladas nas notas).
   - notes: dúvidas para a Marta/Catarina. Só aparecem com "review: true".
   Antes de lançar: pôr review em false e retirar o noindex (ver README).
 */
 window.EPK = {
-  review: true,
-  updated: "2026-12-06",
+  review: true,        // mostra o botão das notas de revisão
+  reviewOpen: false,   // as notas começam escondidas
+  updated: "2026-12-09",
   artist: "Marta Pereira da Costa",
 
   hero: {
-    tagline: { en: "Portuguese guitar", pt: "Guitarra portuguesa" },
+    tagline: { en: "Portuguese guitar: Fado, jazz & world music", pt: "Guitarra portuguesa: Fado, jazz e world music" },
     photo: "mpc-horizontal",
     credit: "Isabel Pinto",
-    notes: [
-      "A linha de posicionamento (máx. 8 palavras) está em branco no documento. Pus só “Portuguese guitar” como descritor neutro, até haver uma frase aprovada. É tema a alinhar com a Dentsu.",
-      "Foto de abertura: usei a horizontal da Isabel Pinto por ser a primeira da tua tabela de fotografia. Confirmas?"
-    ]
+    notes: []
   },
 
   listen: {
     links: [
       { label: "Spotify", url: "https://open.spotify.com/artist/7uWRMlluoCcx4sWX8Ccyz0" },
-      { label: "Apple Music", url: "https://music.apple.com/pt/artist/marta-pereira-da-costa/694165368" },
-      { label: "Bandcamp", url: null }
+      { label: "Apple Music", url: "https://music.apple.com/pt/artist/marta-pereira-da-costa/694165368" }
     ],
     notes: [
-      "Bandcamp: o documento refere-o, mas não temos link. Existe página? Se não existir, tiramos a referência."
+      "Bandcamp: procurámos e não encontrámos nenhuma página tua. Ficam Spotify e Apple Music."
     ]
   },
 
   pitch: {
-    en: "An immersive show in which music and image are in dialogue, and Marta Pereira da Costa’s Portuguese guitar becomes a voice, crossing genres and cultures to move, surprise and speak to the world.",
-    pt: "Um espetáculo imersivo, com música e imagem em diálogo, em que a guitarra portuguesa de Marta Pereira da Costa se torna voz e atravessa géneros e culturas para emocionar, surpreender e falar ao mundo.",
-    notes: [
-      "O pitch tem 34 palavras; o template pede 25 a 30. Mantive o teu texto."
-    ]
+    en: "Marta Pereira da Costa breaks down barriers and bridges borders, giving her Portuguese guitar a voice and bringing Fado together with other colours and sounds. She takes Fado to the world and brings the world to Fado.",
+    pt: "Marta Pereira da Costa quebra barreiras, unindo fronteiras, dando voz à sua guitarra portuguesa e juntando o Fado a outras cores e sonoridades. Leva o Fado ao Mundo e traz o Mundo para o Fado.",
+    notes: []
   },
 
   bios: {
@@ -86,14 +82,14 @@ window.EPK = {
             "Marta takes Fado to the world and brings the world to Fado. Her concerts are a journey through traditional Portuguese music, with stops in Brazilian choro, Cape Verdean morna, world music and jazz. She plays these genres with sensitivity, in intense performances that always keep a very Portuguese identity.",
             "In 2011 she recorded the Portuguese guitar on Rodrigo Costa Félix’s “Fados de Amor”, which the Amália Rodrigues Foundation named Best Fado Album of 2012. The same foundation gave her its Instrumentalist Award in 2014. In 2016 she released her self-titled debut album on Warner Music Portugal. Produced by Filipe Raposo, it features Rui Veloso, Dulce Pontes, Camané, Pedro Jóia, Richard Bona and Tara Tiba. In 2019 she made her first major US tour, coast to coast, with eight sold-out concerts, among them SXSW, the Kennedy Center and Lincoln Center.",
             "In 2024 she released “Sem Palavras”, which pairs the Portuguese guitar with the piano of Latin Grammy winner Ivan Melon Lewis. The album has original pieces and works by Carlos Paredes, George Gershwin, Joaquín Rodrigo and Chick Corea. The premieres sold out Casa da Música and Tivoli BBVA. That year she received the Composition Award from A Voz do Operário. In 2025 she was nominated for Best Fado Album at the Play Awards and won Best Instrumental at the IPMA Awards, with “Dia de Feira”.",
-            "She plays more than 50 concerts a year in more than 40 countries, from the United Nations to the Montreux Jazz Festival China. She has collaborated with Mayra Andrade, Toquinho, Hamilton de Holanda and Jaques Morelenbaum, among many others."
+            "She plays more than 40 concerts a year in more than 40 countries, from the United Nations to the Montreux Jazz Festival China. She has collaborated with Mayra Andrade, Toquinho, Hamilton de Holanda and Jaques Morelenbaum, among many others."
           ],
           pt: [
             "No mundo do Fado, Marta Pereira da Costa é uma raridade. Instrumentista, compositora e líder de banda, é a primeira mulher a tocar profissionalmente guitarra portuguesa no Fado, um território historicamente masculino. Nas suas mãos, a guitarra transforma-se em voz e o Fado descobre novos caminhos.",
             "Marta leva o Fado ao mundo e traz o mundo ao Fado. Os seus concertos são uma viagem pela música tradicional portuguesa, com paragens pelo choro brasileiro, pela morna cabo-verdiana, pela world music e pelo jazz. Toca estes géneros com sensibilidade, em atuações intensas que mantêm sempre uma identidade muito portuguesa.",
             "Em 2011 gravou a guitarra portuguesa de “Fados de Amor”, de Rodrigo Costa Félix, que a Fundação Amália Rodrigues distinguiu como Melhor Álbum de Fado de 2012. A mesma fundação deu-lhe o Prémio Instrumentista em 2014. Em 2016 editou o primeiro álbum, homónimo, pela Warner Music Portugal. A produção é de Filipe Raposo e o disco conta com Rui Veloso, Dulce Pontes, Camané, Pedro Jóia, Richard Bona e Tara Tiba. Em 2019 fez a primeira grande digressão pelos EUA, de costa a costa, com oito concertos esgotados, entre eles o SXSW, o Kennedy Center e o Lincoln Center.",
             "Em 2024 lançou “Sem Palavras”, que junta a guitarra portuguesa ao piano de Ivan Melon Lewis, vencedor de um Grammy Latino. O disco tem temas originais e obras de Carlos Paredes, George Gershwin, Joaquín Rodrigo e Chick Corea. As estreias esgotaram a Casa da Música e o Tivoli BBVA. Nesse ano recebeu o Prémio Composição da Voz do Operário. Em 2025 foi nomeada para Melhor Álbum de Fado nos Prémios Play e venceu Melhor Instrumental nos Prémios IPMA, com “Dia de Feira”.",
-            "Dá mais de 50 concertos por ano em mais de 40 países, das Nações Unidas ao Montreux Jazz Festival China. Colaborou com Mayra Andrade, Toquinho, Hamilton de Holanda e Jaques Morelenbaum, entre muitos outros."
+            "Dá mais de 40 concertos por ano em mais de 40 países, das Nações Unidas ao Montreux Jazz Festival China. Colaborou com Mayra Andrade, Toquinho, Hamilton de Holanda e Jaques Morelenbaum, entre muitos outros."
           ]
         }
       }
@@ -103,8 +99,7 @@ window.EPK = {
       pt: "Sei que toco com muita paixão e essa é a minha verdade."
     },
     notes: [
-      "As bios no documento estão só em português. O inglês é tradução nossa: precisa da tua aprovação.",
-      "As bios curta e média dizem “cerca de 40 concertos por ano”; a longa diz “mais de 50”. Qual fica?"
+      "O inglês do pitch, das bios, da formação e da ficha técnica é tradução nossa. Precisa da tua aprovação."
     ]
   },
 
@@ -113,7 +108,10 @@ window.EPK = {
       {
         name: "Marta Pereira da Costa",
         instrument: { en: "Portuguese guitar", pt: "Guitarra portuguesa" },
-        bio: { en: "", pt: "" }
+        bio: {
+          en: "Guitarist, composer and bandleader, the first woman to play the Portuguese guitar professionally in Fado. She plays around 40 concerts a year in more than 40 countries and has received awards from the Amália Rodrigues Foundation and at the IPMA Awards.",
+          pt: "Guitarrista, compositora e líder de banda, a primeira mulher a tocar guitarra portuguesa profissionalmente no Fado. Dá cerca de 40 concertos por ano em mais de 40 países e foi premiada pela Fundação Amália Rodrigues e nos Prémios IPMA."
+        }
       },
       {
         name: "João Pita Júnior",
@@ -125,7 +123,7 @@ window.EPK = {
       },
       {
         name: "Carlos Miguel Antunes",
-        instrument: { en: "Guitar", pt: "Violista" },
+        instrument: { en: "Percussion", pt: "Percussionista" },
         bio: {
           en: "A professional musician since 1991, trained at Hot Clube de Portugal, he has accompanied artists such as Rui Veloso, Carlos do Carmo, Mariza, Ana Moura, Sérgio Godinho and Gilberto Gil, performed at jazz festivals in Portugal and abroad, has taught at the JBjazz school since it was founded, and is a co-founder of the trio Kolme.",
           pt: "Músico profissional desde 1991, formado no Hot Clube de Portugal, acompanhou artistas como Rui Veloso, Carlos do Carmo, Mariza, Ana Moura, Sérgio Godinho e Gilberto Gil, atuou em festivais de jazz em Portugal e no estrangeiro, dá aulas na escola JBjazz desde a fundação e é cofundador do trio Kolme."
@@ -148,11 +146,7 @@ window.EPK = {
         }
       }
     ],
-    notes: [
-      "A tua linha na tabela da formação não tem texto de percurso. Queres uma linha, ou fica só o nome e o instrumento?",
-      "Os formatos trio, quarteto e quinteto incluem percussão, mas a formação não tem percussionista. Quem é, e qual a linha de percurso?",
-      "“Violista”: em inglês pus “Guitar”. Preferes “Fado viola” ou “Classical guitar”?"
-    ]
+    notes: []
   },
 
   music: {
@@ -161,25 +155,22 @@ window.EPK = {
     album: { title: "Sem Palavras", year: 2024, feat: "Ivan Melon Lewis" },
     spotifyAlbumId: "3cOGw8Jnkj7zmCZXkFJIXq",
     facts: [
-      { label: { en: "Current release", pt: "Lançamento atual" },
-        value: { en: "“Sem Palavras”, album, 12 tracks. Released 10 May 2024.",
-                 pt: "“Sem Palavras”, álbum, 12 temas. Editado a 10 de maio de 2024." } },
+      { label: { en: "Current single", pt: "Single atual" },
+        value: { en: "“Sem Palavras”, the title track of the album.",
+                 pt: "“Sem Palavras”, o tema que dá nome ao álbum." } },
+      { label: { en: "Album", pt: "Álbum" },
+        value: { en: "“Sem Palavras”, 12 tracks. Released 10 May 2024.",
+                 pt: "“Sem Palavras”, 12 temas. Editado a 10 de maio de 2024." } },
       { label: { en: "Credits", pt: "Créditos" },
         value: { en: "Marta Pereira da Costa, Portuguese guitar. Ivan Melon Lewis, piano and production. Recorded in Madrid. Independent release.",
                  pt: "Marta Pereira da Costa, guitarra portuguesa. Ivan Melon Lewis, piano e produção. Gravado em Madrid. Edição independente." } }
-      // Próximo lançamento: acrescentar aqui quando estiver fechado.
     ],
-    notes: [
-      "Lançamento atual: o documento pede o single atual. Pusemos o álbum “Sem Palavras” (10 de maio de 2024, 12 temas), com os créditos que são públicos: produção de Ivan Melon Lewis, gravado em Madrid, edição independente. Está certo? Queres destacar um single (por exemplo “Dia de Feira”)?",
-      "Próximo lançamento: só entra se já estiver fechado. Há algum?",
-      "Créditos tema a tema (autoria de cada música): queres que apareçam?",
-      "A capa na pasta tem 1080 px; o template pede 3000 px. Tens o ficheiro em alta?"
-    ]
+    notes: []
   },
 
   video: {
     live: [
-      { id: "wzlZ68ts-IU", start: 779, title: "Marta Pereira da Costa: Tiny Desk Concert", channel: "NPR Music" }
+      { id: "wzlZ68ts-IU", title: "Marta Pereira da Costa: Tiny Desk Concert", channel: "NPR Music" }
     ],
     clips: [
       { id: "iaL7iCVkybc", title: { en: "Encontro (with Richard Bona)", pt: "Encontro (com Richard Bona)" }, channel: "Marta Pereira da Costa" },
@@ -189,10 +180,7 @@ window.EPK = {
     session: [
       { id: "mWBZXDp36Yw", title: { en: "Highlights from Moods, Zurich", pt: "Highlights no Moods, Zurique" }, channel: "Marta Pereira da Costa" }
     ],
-    notes: [
-      "O link do Tiny Desk no documento começa aos 12:59. É de propósito? O template pede 2 a 4 minutos de plano geral: diz-nos de que minuto a que minuto.",
-      "Os três videoclipes e o vídeo do Moods estão como no documento. Algum deve sair ou trocar de ordem?"
-    ]
+    notes: []
   },
 
   photos: {
@@ -206,39 +194,35 @@ window.EPK = {
         format: { en: "Vertical, 300 dpi", pt: "Vertical, 300 dpi" }, credit: "Isabel Pinto" },
       { key: "tivoli-live-band", drive: "1NvgPf0A3gCp885Dq5ScSD-z2HWJy-Nnu", w: 2048, h: 1365,
         name: { en: "Live at Tivoli BBVA, Lisbon", pt: "Foto ao vivo, Tivoli BBVA" },
-        format: { en: "Horizontal, 2048 px", pt: "Horizontal, 2048 px" }, credit: "Filipe Ferreira" },
+        format: { en: "Horizontal, 2048 px", pt: "Horizontal, 2048 px" }, credit: "Filipe Ferreira & Rafael" },
       { key: "tivoli-live-hall", drive: "1eXdWze7KF5TSIJt_CtLcIn_BzvvhSgWc", w: 4000, h: 6000,
         name: { en: "Live at Tivoli BBVA, Lisbon", pt: "Foto ao vivo, Tivoli BBVA" },
-        format: { en: "Vertical, 4000 × 6000 px", pt: "Vertical, 4000 × 6000 px" }, credit: "" },
+        format: { en: "Vertical, 4000 × 6000 px", pt: "Vertical, 4000 × 6000 px" }, credit: "Filipe Ferreira & Rafael" },
       { key: "sem-palavras-cover", drive: "1ZZiFVh5kdlu4X_KjiMNhPJTCKS9Lxagp", w: 1080, h: 1080,
         name: { en: "“Sem Palavras” album cover", pt: "Foto capa de álbum “Sem Palavras”" },
         format: { en: "Square, 1080 px", pt: "Quadrado, 1080 px" }, credit: "Maria Rita" }
     ],
     more: [
       { key: "portrait-8189", drive: "1ZasnNXIUCTMl_bAZMaGIXd3emNYTkDzE", w: 4480, h: 6720,
-        name: { en: "Portrait", pt: "Retrato" }, credit: "" },
+        name: { en: "Portrait", pt: "Retrato" }, credit: "Isabel Pinto" },
       { key: "portrait-8434", drive: "1UeHuS9bXZaefJX9FpiCwS44X3HIzHkBF", w: 4480, h: 3662,
-        name: { en: "Portrait", pt: "Retrato" }, credit: "" },
+        name: { en: "Portrait", pt: "Retrato" }, credit: "Isabel Pinto" },
       { key: "portrait-8338", drive: "1kF1wgH-iT2fUqzWJMR_dCV_goqTvYfTE", w: 4480, h: 6720,
-        name: { en: "Portrait", pt: "Retrato" }, credit: "" },
+        name: { en: "Portrait", pt: "Retrato" }, credit: "Isabel Pinto" },
       { key: "portrait-8309", drive: "1l66wYXtp2PqDg7JIs8JR4lenCaWxdrZq", w: 6720, h: 4480,
-        name: { en: "Portrait", pt: "Retrato" }, credit: "" },
+        name: { en: "Portrait", pt: "Retrato" }, credit: "Isabel Pinto" },
       { key: "montreux-jazz-china", drive: "1dGBpLq47Sc0fJpcuAyTIYoRxw01IAkTn", w: 9504, h: 6336,
-        name: { en: "Montreux Jazz Festival China", pt: "Montreux Jazz Festival China" }, credit: "" },
+        name: { en: "Montreux Jazz Festival China", pt: "Montreux Jazz Festival China" }, credit: "Ashlley" },
       { key: "blue-note-sao-paulo", drive: "1sGyPxe1RjFCqCkjexqTus3lWDQR8go3y", w: 1620, h: 1080,
-        name: { en: "Blue Note São Paulo", pt: "Blue Note São Paulo" }, credit: "" },
+        name: { en: "Blue Note São Paulo", pt: "Blue Note São Paulo" }, credit: "Ashlley" },
       { key: "budapest-house-of-music", drive: "1bcLfXUBHlxlpINdRt83gLCQFhqdGQOK2", w: 2048, h: 1365,
         name: { en: "House of Music Hungary, Budapest", pt: "Casa da Música da Hungria, Budapeste" },
         credit: "Hajdu János / Magyar Zene Háza" },
       { key: "theatre-from-stage-2019", drive: "1rLit4KL2aeciBsA9KG8cJAJ21Jxy9Qx0", w: 1989, h: 1177,
-        name: { en: "From the stage, 2019", pt: "Vista do palco, 2019" }, credit: "" }
+        name: { en: "Teatro Circo, Braga", pt: "Teatro Circo, Braga" }, credit: "André Henriques (Barata)" }
     ],
     notes: [
-      "“Foto ao vivo”: a tabela diz horizontal, 300 dpi, crédito “Filipe Ferreira e Rafael”. Na pasta há duas do Tivoli: uma horizontal assinada Filipe Ferreira (2048 px, 72 dpi) e uma vertical (4000 × 6000 px). A vertical é do Rafael? Qual é o apelido dele? Existe a horizontal em alta resolução?",
-      "Há 8 fotos na pasta que não estão na tabela. Sete não têm crédito: os 4 retratos de roupa coral (são da Isabel Pinto?), Montreux Jazz Festival China, Blue Note São Paulo e a vista do palco de 2019. Quem é o fotógrafo de cada uma?",
-      "A foto de Budapeste fica creditada a “Hajdu János / Magyar Zene Háza”, como está no nome do ficheiro. Está certo?",
-      "A “vista do palco, 2019” é uma captura de ecrã. Tens a fotografia original? Em que sala foi?",
-      "Na tabela está “Marta Pereira de Costa”. Corrigi para “da Costa”."
+      "Montreux Jazz Festival China e Blue Note São Paulo estão creditadas a “Ashlley”. Qual é o apelido?"
     ]
   },
 
@@ -264,21 +248,24 @@ window.EPK = {
         url: "https://press.agency/marta-pereira-da-costa-the-soul-of-the-portuguese-guitar-at-the-house-of-music-in-budapest/" }
     ],
     reviews: [
-      { quote: "Stunning performance.", source: "Lincoln Center", country: { en: "USA", pt: "EUA" } },
-      { quote: "…she knew she owned the crowd, and she didn’t try to hide it.", source: "New York Music Daily", country: { en: "USA", pt: "EUA" },
+      { quote: "Stunning performance.", source: "Lincoln Center", country: { en: "USA", pt: "EUA" }, year: 2019 },
+      { quote: "…she knew she owned the crowd, and she didn’t try to hide it.", source: "New York Music Daily", country: { en: "USA", pt: "EUA" }, year: 2019,
         url: "https://newyorkmusicdaily.wordpress.com/2019/03/15/mpdc/" },
-      { quote: "Without fear, without shame, she visited Fado houses to learn from the best", source: "Executive Magazine", country: { en: "Portugal", pt: "Portugal" } },
-      { quote: "This young woman is worth her weight in gold", source: "Diario El Correo", country: { en: "Spain", pt: "Espanha" } },
-      { quote: "…substantial musical maturity and, above all, courage to assume herself as a composer", source: "VIP Magazine", country: { en: "Portugal", pt: "Portugal" } },
-      { quote: "She IS a woman in a man’s world. She breaks with tradition.", source: "Vision Magazine", country: { en: "Portugal", pt: "Portugal" } },
-      { quote: "…it’s clear we are being transported to another time and space…", source: "Felix Contreras, NPR", country: { en: "USA", pt: "EUA" },
-        url: "https://www.npr.org/2023/11/15/1212606823/marta-pereira-da-costa-tiny-desk-concert" }
+      { quote: "Without fear, without shame, she walked the Fado houses to learn from the best", source: "Executiva", country: { en: "Portugal", pt: "Portugal" }, year: 2015 },
+      { quote: "This young lady is worth her weight in gold", source: "El Correo", country: { en: "Spain", pt: "Espanha" }, year: 2018 },
+      { quote: "…substantial musical maturity and, above all, a courage to assume herself as a composer", source: "VIP", country: { en: "Portugal", pt: "Portugal" }, year: 2017 },
+      { quote: "She is a woman in a men’s world. She breaks with tradition.", source: "Visão", country: { en: "Portugal", pt: "Portugal" }, year: 2016 },
+      { quote: "…it’s clear we are being transported to another time and space…", source: "Felix Contreras, NPR", country: { en: "USA", pt: "EUA" }, year: 2023,
+        url: "https://www.npr.org/2023/11/15/1212606823/marta-pereira-da-costa-tiny-desk-concert" },
+      { quote: "The unofficial ambassador of Portugal’s Fado", source: "All Arts WNET", country: { en: "USA", pt: "EUA" }, year: 2019 },
+      { quote: "Portuguese guitar pioneer presents Fado and beyond", source: "East Bay Times", country: { en: "USA", pt: "EUA" }, year: 2019 },
+      { quote: "Marta Pereira Da Costa is, if anything, a trailblazer.", source: "Rolling Stone India", country: { en: "India", pt: "Índia" }, year: 2026,
+        url: "https://rollingstoneindia.com/fado-guitar-marta-pereira-da-costa-interview/" },
+      { quote: "Marta is a prolific artist, she composes from the heart.", source: "Diplomatic Press Agency", country: { en: "Hungary", pt: "Hungria" }, year: 2025,
+        url: "https://press.agency/marta-pereira-da-costa-the-soul-of-the-portuguese-guitar-at-the-house-of-music-in-budapest/" }
     ],
     notes: [
-      "Citações: o template pede “citação curta”, com jornalista, meio, data e link. Encurtei as mais longas (New York Music Daily, VIP, Visão e NPR) a uma frase; o texto completo continua no teu documento. Diz-nos se preferes outra frase de cada artigo.",
-      "Faltam data, jornalista e link em cinco citações: Lincoln Center, Executive Magazine, Diario El Correo, VIP e “Vision Magazine” (é a Visão?).",
-      "“Lincoln Center” é uma sala, não um meio. De onde vem a frase “Stunning performance”?",
-      "Rolling Stone India e Diplomatic Press Agency estão só como links. Queres uma citação curta de cada?"
+      "Usámos os nomes, os anos e a redação do teu documento “PRESS QUOTES”, de onde vêm também as citações da All Arts WNET e do East Bay Times. As citações longas ficam numa frase."
     ]
   },
 
@@ -302,16 +289,17 @@ window.EPK = {
         venue: { en: "Large venues, events, festivals", pt: "Salas grandes, eventos, festivais" } }
     ],
     dates: [],  // { date: "2027-01-31", venue: "", city: "", country: "" }
-    notes: [
-      "A tabela de datas está vazia no documento. Precisamos das datas futuras confirmadas (data, sala, cidade) e das passadas que queiras destacar.",
-      "Corrigi “Percursão” para “Percussão”.",
-      "O pitch fala de um espetáculo “com música e imagem em diálogo”. Todos os formatos incluem a componente de imagem? Se sim, convém dizê-lo aqui e na ficha técnica (projeção)."
-    ]
+    notes: []
   },
 
   tech: {
     riderFiles: [],        // { label: { en: "", pt: "" }, url: "" }
     hospitalityFile: null, // { url: "" }
+    onRequest: {
+      text: { en: "The full technical rider (input list, stage plot, monitors) and the hospitality rider are sent on request.",
+              pt: "O rider técnico completo (input list, stage plot, monitores) e o rider de hospitalidade são enviados a pedido." },
+      name: "Cláudia Figueiredo", role: { en: "Production", pt: "Produção" }, email: "claudia@bring-it-on.music"
+    },
     minimum: [
       { label: { en: "PA", pt: "PA" },
         text: { en: "Professional system from a recognised brand (d&b, Alcons or Nexo), 3-way, with no limiter, controlled from the mixing desk.",
@@ -336,9 +324,7 @@ window.EPK = {
       pt: "Montagem 90 minutos, sem iluminação. Soundcheck 90 a 120 minutos. Tempos médios consoante o formato."
     },
     notes: [
-      "Rider técnico (input list, stage plot, monitores): o documento só tem o título. Precisamos dos PDF, idealmente um por formato.",
-      "Rider de hospitalidade: em branco no documento. Há PDF?",
-      "O rider fica público na página, ou só é enviado a pedido? A Cláudia deve validar esta secção."
+      "Os riders são enviados a pedido, pela produção. Cláudia, confirmas que os pedidos vão para o teu email e que tens os PDF prontos por formato?"
     ]
   },
 
@@ -351,12 +337,11 @@ window.EPK = {
     socials: [
       { label: "Instagram", url: "https://www.instagram.com/martapereiradacosta/" },
       { label: "YouTube", url: "https://www.youtube.com/@martacosta82" },
-      { label: "TikTok", url: "https://www.tiktok.com/@marta.guitarra" }
+      { label: "TikTok", url: "https://www.tiktok.com/@marta.guitarra" },
+      { label: "Website", url: "https://www.martapereiradacosta.com" }
     ],
     notes: [
-      "Os telemóveis da Cláudia e da Catarina não estão na página: ficam só os emails, por decisão nossa, para evitar spam.",
-      "Booking e imprensa usam o info@. O template pede um contacto por função e nunca um email genérico. Há um email direto da Catarina?",
-      "O documento não inclui Facebook nem o site. Queres que apareçam?"
+      "Booking e imprensa ficam com o info@ por agora. Sugerimos criar mais tarde um booking@ que entregue na mesma caixa, sem mudar mais nada."
     ]
   }
 };

@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var E = window.EPK;
-  var state = { lang: "en", bio: "short", review: !!E.review };
+  var state = { lang: "en", bio: "short", review: !!E.review && E.reviewOpen !== false };
   // Dentro de uma pré-visualização em moldura (ex.: artefacto do Claude) os players externos são bloqueados.
   var framed = false;
   try { framed = window.self !== window.top; } catch (e) { framed = true; }
@@ -210,7 +210,7 @@
   function press() {
     var P = E.press;
     var reviews = P.reviews.map(function (r) {
-      var src = esc(r.source) + ", " + esc(t(r.country));
+      var src = esc(r.source) + ", " + esc(t(r.country)) + (r.year ? ", " + r.year : "");
       if (r.url) src = '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + src + "</a>";
       return '<blockquote class="pq"><p>“' + esc(r.quote) + '”</p><footer>' + src + "</footer></blockquote>";
     }).join("");
@@ -247,6 +247,8 @@
     });
     if (T.hospitalityFile) files.push('<a class="btn btn-dark btn-small" href="' + esc(T.hospitalityFile.url) + '" target="_blank" rel="noopener">' + esc(x.hospitality) + "</a>");
     if (files.length) body += '<div class="block"><p class="sub">' + esc(x.rider) + '</p><div class="links">' + files.join("") + "</div></div>";
+    if (T.onRequest) body += '<div class="block"><p class="sub">' + esc(x.rider) + '</p><p class="measure">' + esc(t(T.onRequest.text)) + " " +
+      esc(T.onRequest.name) + ", " + esc(t(T.onRequest.role)) + ': <a href="mailto:' + esc(T.onRequest.email) + '">' + esc(T.onRequest.email) + "</a></p></div>";
     body += '<div class="block"><p class="sub">' + esc(x.minimum) + '</p><dl class="reqs">' + T.minimum.map(function (m) {
       return "<div><dt>" + esc(t(m.label)) + "</dt><dd>" + esc(t(m.text)) + "</dd></div>";
     }).join("") + "</dl></div>";
