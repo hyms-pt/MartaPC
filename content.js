@@ -2,7 +2,7 @@
   Marta Pereira da Costa — EPK
   Todo o conteúdo da página está neste ficheiro. Para alterar um texto, muda-o aqui.
   Fonte: "EPK (template)_editavel.docx" (Drive, relido a 09/12/2026), pasta "Fotos MPC_EPK",
-  documento "PRESS QUOTES" e respostas da Marta de 09/12/2026.
+  documento "PRESS QUOTES" e respostas da Marta de 09/12 e de 28/12/2026.
   - en: tradução da Addon.is, por aprovar pela Marta.
   - pt: texto do documento da Marta, só com duas gralhas corrigidas (assinaladas nas notas).
   - notes: dúvidas para a Marta/Catarina. Só aparecem com "review: true".
@@ -11,13 +11,20 @@
 window.EPK = {
   review: true,        // mostra o botão das notas de revisão
   reviewOpen: false,   // as notas começam escondidas
-  updated: "2026-12-09",
+  updated: "2026-12-28",
   artist: "Marta Pereira da Costa",
 
   hero: {
     tagline: { en: "Portuguese guitar: Fado, jazz & world music", pt: "Guitarra portuguesa: Fado, jazz e world music" },
     photo: "mpc-horizontal",
     credit: "Isabel Pinto",
+    // fotografias usadas como faixas de imagem na versão visual
+    bands: {
+      pitch: { photo: "portrait-8434", credit: "Isabel Pinto" },
+      bio: { photo: "mpc-vertical", credit: "Isabel Pinto" },
+      press: { photo: "budapest-house-of-music", credit: "Hajdu János / Magyar Zene Háza" },
+      live: { photo: "tivoli-live-band", credit: "Filipe Ferreira" }
+    },
     notes: []
   },
 
@@ -26,9 +33,7 @@ window.EPK = {
       { label: "Spotify", url: "https://open.spotify.com/artist/7uWRMlluoCcx4sWX8Ccyz0" },
       { label: "Apple Music", url: "https://music.apple.com/pt/artist/marta-pereira-da-costa/694165368" }
     ],
-    notes: [
-      "Bandcamp: procurámos e não encontrámos nenhuma página tua. Ficam Spotify e Apple Music."
-    ]
+    notes: []
   },
 
   pitch: {
@@ -150,79 +155,97 @@ window.EPK = {
   },
 
   music: {
-    cover: "sem-palavras-cover",
-    coverCredit: "Maria Rita",
-    album: { title: "Sem Palavras", year: 2024, feat: "Ivan Melon Lewis" },
-    spotifyAlbumId: "3cOGw8Jnkj7zmCZXkFJIXq",
-    facts: [
-      { label: { en: "Current single", pt: "Single atual" },
-        value: { en: "“Sem Palavras”, the title track of the album.",
-                 pt: "“Sem Palavras”, o tema que dá nome ao álbum." } },
-      { label: { en: "Album", pt: "Álbum" },
-        value: { en: "“Sem Palavras”, 12 tracks. Released 10 May 2024.",
-                 pt: "“Sem Palavras”, 12 temas. Editado a 10 de maio de 2024." } },
-      { label: { en: "Credits", pt: "Créditos" },
-        value: { en: "Marta Pereira da Costa, Portuguese guitar. Ivan Melon Lewis, piano and production. Recorded in Madrid. Independent release.",
-                 pt: "Marta Pereira da Costa, guitarra portuguesa. Ivan Melon Lewis, piano e produção. Gravado em Madrid. Edição independente." } }
+    albums: [
+      {
+        id: "sem-palavras", title: "Sem Palavras", year: 2024,
+        cover: "sem-palavras-cover", coverCredit: "Maria Rita",
+        spotifyAlbumId: "3cOGw8Jnkj7zmCZXkFJIXq",
+        line: { en: "With pianist Ivan Melon Lewis. 12 tracks, released 10 May 2024.",
+                pt: "Com o pianista Ivan Melon Lewis. 12 temas, editado a 10 de maio de 2024." },
+        detail: { en: "Marta Pereira da Costa, Portuguese guitar. Ivan Melon Lewis, piano and production. Recorded in Madrid. Independent release.",
+                  pt: "Marta Pereira da Costa, guitarra portuguesa. Ivan Melon Lewis, piano e produção. Gravado em Madrid. Edição independente." }
+      },
+      {
+        id: "marta-pereira-da-costa", title: "Marta Pereira da Costa", year: 2016,
+        cover: "first-album-cover", coverCredit: "",
+        spotifyAlbumId: "7F8cKZhSaxXt4l7mZ60rXs",
+        line: { en: "Debut album, released in 2016 by Warner Music Portugal.",
+                pt: "Primeiro álbum, editado em 2016 pela Warner Music Portugal." },
+        detail: { en: "Produced by Filipe Raposo. With Rui Veloso, Dulce Pontes, Camané, Pedro Jóia, Richard Bona and Tara Tiba.",
+                  pt: "Produção de Filipe Raposo. Com Rui Veloso, Dulce Pontes, Camané, Pedro Jóia, Richard Bona e Tara Tiba." }
+      }
     ],
-    notes: []
+    single: { en: "Current single: “Sem Palavras”, the title track of the album.",
+              pt: "Single atual: “Sem Palavras”, o tema que dá nome ao álbum." },
+    notes: [
+      "Capa do primeiro disco: falta o crédito da fotografia, e o ficheiro que temos tem 894 px.",
+      "Bandcamp: se quiseres chegar ao público americano por aí, é preciso criar uma conta nova. Fica para decidirmos; por agora estão Spotify e Apple Music."
+    ]
   },
 
   video: {
-    live: [
+    featured: [
       { id: "wzlZ68ts-IU", title: "Marta Pereira da Costa: Tiny Desk Concert", channel: "NPR Music" }
     ],
-    clips: [
-      { id: "iaL7iCVkybc", title: { en: "Encontro (with Richard Bona)", pt: "Encontro (com Richard Bona)" }, channel: "Marta Pereira da Costa" },
-      { id: "qXr0zVt-BxY", title: { en: "Fado Laranjeira (with Camané)", pt: "Fado Laranjeira (com Camané)" }, channel: "Marta Pereira da Costa" },
-      { id: "cQJq251-HBA", title: "Dia de Feira", channel: "Marta Pereira da Costa" }
-    ],
-    session: [
-      { id: "mWBZXDp36Yw", title: { en: "Highlights from Moods, Zurich", pt: "Highlights no Moods, Zurique" }, channel: "Marta Pereira da Costa" }
+    groups: [
+      { label: { en: "Videoclips & singles", pt: "Videoclipes & singles" },
+        items: [
+          { id: "iaL7iCVkybc", title: { en: "Encontro (with Richard Bona)", pt: "Encontro (com Richard Bona)" }, channel: "Marta Pereira da Costa" },
+          { id: "qXr0zVt-BxY", title: { en: "Fado Laranjeira (with Camané)", pt: "Fado Laranjeira (com Camané)" }, channel: "Marta Pereira da Costa" },
+          { id: "cQJq251-HBA", title: "Dia de Feira", channel: "Marta Pereira da Costa" }
+        ] },
+      { label: { en: "Live concerts", pt: "Concertos ao vivo" },
+        items: [
+          { id: "mWBZXDp36Yw", title: { en: "Moods, Zurich: highlights", pt: "Moods, Zurique: highlights" }, channel: "Marta Pereira da Costa" },
+          { id: "dX3gpR3dBPs", title: "Kennedy Center, Millennium Stage (2019)", channel: "The Kennedy Center" },
+          { id: "nLygbvNdRUw", title: "São João 2019, Porto", channel: "Marta Pereira da Costa" }
+        ] }
     ],
     notes: []
   },
 
   photos: {
     folder: "https://drive.google.com/drive/folders/1OyzWyN408kN8t9L1QIeuzeqRG4VIhnQk",
-    press: [
-      { key: "mpc-horizontal", drive: "1ufi678-nVB34VenHExLxgGY7jl2CqIyD", w: 6720, h: 4480,
-        name: { en: "Marta Pereira da Costa, horizontal", pt: "Foto Marta Pereira da Costa horizontal" },
-        format: { en: "Horizontal, 300 dpi", pt: "Horizontal, 300 dpi" }, credit: "Isabel Pinto" },
-      { key: "mpc-vertical", drive: "1vWGM4KomPjd_TINmxzShWv2yOZEnMl29", w: 4175, h: 5683,
-        name: { en: "Marta Pereira da Costa, vertical", pt: "Foto Marta Pereira da Costa vertical" },
-        format: { en: "Vertical, 300 dpi", pt: "Vertical, 300 dpi" }, credit: "Isabel Pinto" },
-      { key: "tivoli-live-band", drive: "1NvgPf0A3gCp885Dq5ScSD-z2HWJy-Nnu", w: 2048, h: 1365,
-        name: { en: "Live at Tivoli BBVA, Lisbon", pt: "Foto ao vivo, Tivoli BBVA" },
-        format: { en: "Horizontal, 2048 px", pt: "Horizontal, 2048 px" }, credit: "Filipe Ferreira & Rafael" },
-      { key: "tivoli-live-hall", drive: "1eXdWze7KF5TSIJt_CtLcIn_BzvvhSgWc", w: 4000, h: 6000,
-        name: { en: "Live at Tivoli BBVA, Lisbon", pt: "Foto ao vivo, Tivoli BBVA" },
-        format: { en: "Vertical, 4000 × 6000 px", pt: "Vertical, 4000 × 6000 px" }, credit: "Filipe Ferreira & Rafael" },
-      { key: "sem-palavras-cover", drive: "1ZZiFVh5kdlu4X_KjiMNhPJTCKS9Lxagp", w: 1080, h: 1080,
-        name: { en: "“Sem Palavras” album cover", pt: "Foto capa de álbum “Sem Palavras”" },
-        format: { en: "Square, 1080 px", pt: "Quadrado, 1080 px" }, credit: "Maria Rita" }
-    ],
-    more: [
-      { key: "portrait-8189", drive: "1ZasnNXIUCTMl_bAZMaGIXd3emNYTkDzE", w: 4480, h: 6720,
-        name: { en: "Portrait", pt: "Retrato" }, credit: "Isabel Pinto" },
-      { key: "portrait-8434", drive: "1UeHuS9bXZaefJX9FpiCwS44X3HIzHkBF", w: 4480, h: 3662,
-        name: { en: "Portrait", pt: "Retrato" }, credit: "Isabel Pinto" },
-      { key: "portrait-8338", drive: "1kF1wgH-iT2fUqzWJMR_dCV_goqTvYfTE", w: 4480, h: 6720,
-        name: { en: "Portrait", pt: "Retrato" }, credit: "Isabel Pinto" },
-      { key: "portrait-8309", drive: "1l66wYXtp2PqDg7JIs8JR4lenCaWxdrZq", w: 6720, h: 4480,
-        name: { en: "Portrait", pt: "Retrato" }, credit: "Isabel Pinto" },
-      { key: "montreux-jazz-china", drive: "1dGBpLq47Sc0fJpcuAyTIYoRxw01IAkTn", w: 9504, h: 6336,
-        name: { en: "Montreux Jazz Festival China", pt: "Montreux Jazz Festival China" }, credit: "Ashlley" },
-      { key: "blue-note-sao-paulo", drive: "1sGyPxe1RjFCqCkjexqTus3lWDQR8go3y", w: 1620, h: 1080,
-        name: { en: "Blue Note São Paulo", pt: "Blue Note São Paulo" }, credit: "Ashlley" },
-      { key: "budapest-house-of-music", drive: "1bcLfXUBHlxlpINdRt83gLCQFhqdGQOK2", w: 2048, h: 1365,
-        name: { en: "House of Music Hungary, Budapest", pt: "Casa da Música da Hungria, Budapeste" },
-        credit: "Hajdu János / Magyar Zene Háza" },
-      { key: "theatre-from-stage-2019", drive: "1rLit4KL2aeciBsA9KG8cJAJ21Jxy9Qx0", w: 1989, h: 1177,
-        name: { en: "Teatro Circo, Braga", pt: "Teatro Circo, Braga" }, credit: "André Henriques (Barata)" }
+    groups: [
+      { id: "sessions", label: { en: "Sessions", pt: "Sessões" },
+        items: [
+          { key: "mpc-horizontal", drive: "1ufi678-nVB34VenHExLxgGY7jl2CqIyD", w: 6720, h: 4480,
+            name: { en: "Marta Pereira da Costa, horizontal", pt: "Marta Pereira da Costa, horizontal" }, credit: "Isabel Pinto" },
+          { key: "mpc-vertical", drive: "1vWGM4KomPjd_TINmxzShWv2yOZEnMl29", w: 4175, h: 5683,
+            name: { en: "Marta Pereira da Costa, vertical", pt: "Marta Pereira da Costa, vertical" }, credit: "Isabel Pinto" },
+          { key: "portrait-8434", drive: "1UeHuS9bXZaefJX9FpiCwS44X3HIzHkBF", w: 4480, h: 3662,
+            name: { en: "Portrait", pt: "Retrato" }, credit: "Isabel Pinto" },
+          { key: "portrait-8189", drive: "1ZasnNXIUCTMl_bAZMaGIXd3emNYTkDzE", w: 4480, h: 6720,
+            name: { en: "Portrait", pt: "Retrato" }, credit: "Isabel Pinto" },
+          { key: "portrait-8309", drive: "1l66wYXtp2PqDg7JIs8JR4lenCaWxdrZq", w: 6720, h: 4480,
+            name: { en: "Portrait", pt: "Retrato" }, credit: "Isabel Pinto" },
+          { key: "portrait-8338", drive: "1kF1wgH-iT2fUqzWJMR_dCV_goqTvYfTE", w: 4480, h: 6720,
+            name: { en: "Portrait", pt: "Retrato" }, credit: "Isabel Pinto" },
+          { key: "sem-palavras-cover", drive: "1ZZiFVh5kdlu4X_KjiMNhPJTCKS9Lxagp", w: 1080, h: 1080,
+            name: { en: "“Sem Palavras” album cover", pt: "Capa do álbum “Sem Palavras”" }, credit: "Maria Rita" },
+          { key: "first-album-cover", drive: null, w: 894, h: 886,
+            name: { en: "“Marta Pereira da Costa” album cover", pt: "Capa do álbum “Marta Pereira da Costa”" }, credit: "" }
+        ] },
+      { id: "live", label: { en: "Live", pt: "Ao vivo" },
+        items: [
+          { key: "tivoli-live-band", drive: "1NvgPf0A3gCp885Dq5ScSD-z2HWJy-Nnu", w: 2048, h: 1365,
+            name: { en: "Tivoli BBVA, Lisbon", pt: "Tivoli BBVA, Lisboa" }, credit: "Filipe Ferreira" },
+          { key: "tivoli-live-hall", drive: "1eXdWze7KF5TSIJt_CtLcIn_BzvvhSgWc", w: 4000, h: 6000,
+            name: { en: "Tivoli BBVA, Lisbon", pt: "Tivoli BBVA, Lisboa" }, credit: "Rafael Rodrigues" },
+          { key: "montreux-jazz-china", drive: "1dGBpLq47Sc0fJpcuAyTIYoRxw01IAkTn", w: 9504, h: 6336,
+            name: { en: "Montreux Jazz Festival China", pt: "Montreux Jazz Festival China" }, credit: "" },
+          { key: "theatre-from-stage-2019", drive: "1rLit4KL2aeciBsA9KG8cJAJ21Jxy9Qx0", w: 1989, h: 1177,
+            name: { en: "Teatro Circo, Braga", pt: "Teatro Circo, Braga" }, credit: "André Henriques (Barata)" },
+          { key: "blue-note-sao-paulo", drive: "1sGyPxe1RjFCqCkjexqTus3lWDQR8go3y", w: 1620, h: 1080,
+            name: { en: "Blue Note São Paulo", pt: "Blue Note São Paulo" }, credit: "Ashlley" },
+          { key: "budapest-house-of-music", drive: "1bcLfXUBHlxlpINdRt83gLCQFhqdGQOK2", w: 2048, h: 1365,
+            name: { en: "House of Music Hungary, Budapest", pt: "Casa da Música da Hungria, Budapeste" },
+            credit: "Hajdu János / Magyar Zene Háza" }
+        ] }
     ],
     notes: [
-      "Montreux Jazz Festival China e Blue Note São Paulo estão creditadas a “Ashlley”. Qual é o apelido?"
+      "As fotos novas do primeiro disco ainda não estão na pasta da Drive. Quando as puseres, entram nas sessões.",
+      "Montreux Jazz Festival China fica sem crédito, como disseste. Na pasta, as fotos do Tivoli já vêm com os nomes: Filipe Ferreira na horizontal e Rafael Rodrigues na vertical."
     ]
   },
 
@@ -337,6 +360,7 @@ window.EPK = {
     socials: [
       { label: "Instagram", url: "https://www.instagram.com/martapereiradacosta/" },
       { label: "YouTube", url: "https://www.youtube.com/@martacosta82" },
+      { label: "Facebook", url: "https://www.facebook.com/martapereiradacosta/" },
       { label: "TikTok", url: "https://www.tiktok.com/@marta.guitarra" },
       { label: "Website", url: "https://www.martapereiradacosta.com" }
     ],
