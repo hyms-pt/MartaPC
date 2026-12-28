@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var E = window.EPK;
-  var state = { lang: "en", bio: "short", review: !!E.review && E.reviewOpen !== false };
+  var state = { lang: "en", bio: "short" };
   // Dentro de uma pré-visualização em moldura (ex.: artefacto do Claude) os players externos são bloqueados.
   var framed = false;
   try { framed = window.self !== window.top; } catch (e) { framed = true; }
@@ -12,7 +12,7 @@
       kit: "Electronic press kit",
       nav: { pitch: "Pitch", bio: "Biography", music: "Music", video: "Video", photos: "Photography", press: "Press", live: "Live", technical: "Technical rider", contacts: "Contacts" },
       watch: "Watch live", listen: "Listen", contact: "Contacts",
-      photoBy: "Photo", notesBtn: "Review notes", notesTitle: "Por confirmar com a Marta",
+      photoBy: "Photo",
       words: "words", copy: "Copy this bio", copied: "Copied", copyFail: "Select the text and copy it",
       lineup: "Line-up",
       album: "Album", feat: "feat.", cover: "Cover photo", openSpotify: "Open in Spotify",
@@ -33,7 +33,7 @@
       kit: "Electronic press kit",
       nav: { pitch: "Pitch", bio: "Biografia", music: "Música", video: "Vídeo", photos: "Fotografia", press: "Imprensa", live: "Ao vivo", technical: "Ficha técnica", contacts: "Contactos" },
       watch: "Ver ao vivo", listen: "Ouvir", contact: "Contactos",
-      photoBy: "Fotografia", notesBtn: "Notas de revisão", notesTitle: "Por confirmar com a Marta",
+      photoBy: "Fotografia",
       words: "palavras", copy: "Copiar esta bio", copied: "Copiada", copyFail: "Seleciona o texto e copia",
       lineup: "Formação",
       album: "Álbum", feat: "feat.", cover: "Fotografia da capa", openSpotify: "Abrir no Spotify",
@@ -63,16 +63,6 @@
     var d = new Date(iso + "T12:00:00");
     return d.toLocaleDateString(state.lang === "pt" ? "pt-PT" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
   }
-  function notes(list) {
-    if (!list || !list.length) return "";
-    return '<aside class="note"><strong>' + esc(u().notesTitle) + "</strong><ul>" +
-      list.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></aside>";
-  }
-  function countNotes() {
-    var n = 0;
-    Object.keys(E).forEach(function (k) { if (E[k] && E[k].notes) n += E[k].notes.length; });
-    return n;
-  }
   function section(id, cls, title, body) {
     return '<section class="sec ' + cls + '" id="' + id + '"><div class="sec-inner">' +
       '<div class="sec-head"><h2>' + esc(title) + "</h2></div>" +
@@ -88,10 +78,6 @@
     var tools = '<div class="seg" role="group" aria-label="Language">' +
       '<button type="button" data-lang="en" aria-pressed="' + (state.lang === "en") + '">EN</button>' +
       '<button type="button" data-lang="pt" aria-pressed="' + (state.lang === "pt") + '">PT</button></div>';
-    if (E.review) {
-      tools += '<button type="button" class="notes-toggle" id="notes-toggle" aria-pressed="' + state.review + '">' +
-        "<span>" + esc(u().notesBtn) + " </span>(" + countNotes() + ")</button>";
-    }
     return '<a class="bar-name" href="#top">' + esc(E.artist) + "</a>" +
       '<nav class="bar-nav" aria-label="Sections">' + links + "</nav>" +
       '<div class="bar-tools">' + tools + "</div>";
@@ -107,7 +93,6 @@
       '<a class="btn btn-primary" href="#video">' + esc(u().watch) + "</a>" +
       '<a class="btn" href="#music">' + esc(u().listen) + "</a>" +
       '<a class="btn" href="#contacts">' + esc(u().contact) + "</a></div>" +
-      notes(E.hero.notes) +
       "</div>" +
       '<div class="hero-photo"><img src="' + photoSrc(E.hero.photo, "lg") + '" alt="Marta Pereira da Costa seated at a wooden table with her Portuguese guitar" fetchpriority="high">' +
       '<span class="credit">' + esc(u().photoBy) + ": " + esc(E.hero.credit) + "</span></div>" +
@@ -115,7 +100,7 @@
   }
 
   function pitch() {
-    return section("pitch", "sec-pitch", u().nav.pitch, '<p class="pitch">' + esc(t(E.pitch)) + "</p>" + notes(E.pitch.notes));
+    return section("pitch", "sec-pitch", u().nav.pitch, '<p class="pitch">' + esc(t(E.pitch)) + "</p>");
   }
 
   function bios() {
@@ -138,8 +123,8 @@
       '<div class="bio-text" id="bio-panel" role="tabpanel" aria-labelledby="tab-' + cur.id + '">' + text + "</div>" +
       '<div class="bio-tools"><button type="button" class="btn btn-dark btn-small" id="copy-bio">' + esc(u().copy) + "</button>" +
       '<span class="copied" id="copy-status" role="status"></span></div>' +
-      quote + notes(B.notes) + "</div>" +
-      '<div class="block"><p class="sub">' + esc(u().lineup) + '</p><ul class="lineup">' + members + "</ul>" + notes(E.lineup.notes) + "</div>";
+      quote + "</div>" +
+      '<div class="block"><p class="sub">' + esc(u().lineup) + '</p><ul class="lineup">' + members + "</ul>" + "</div>";
     return section("bio", "", u().nav.bio, body);
   }
 
@@ -161,7 +146,7 @@
       "<div><h3>" + esc(M.album.title) + '</h3><p class="meta">' + esc(u().album) + ", " + M.album.year + " · " + esc(u().feat) + " " + esc(M.album.feat) + "</p>" +
       '<div class="links">' + links + "</div>" + player +
       (facts ? '<dl class="facts">' + facts + "</dl>" : "") + "</div></div>" +
-      notes(E.listen.notes.concat(M.notes));
+      "";
     return section("music", "sec-dark", u().nav.music, body);
   }
 
@@ -177,8 +162,7 @@
     var V = E.video;
     var body = '<div class="block"><p class="sub">' + esc(u().vLive) + '</p><div class="vlive">' + V.live.map(ytCard).join("") + "</div></div>" +
       '<div class="block"><p class="sub">' + esc(u().vClips) + '</p><div class="vgrid">' + V.clips.map(ytCard).join("") + "</div></div>" +
-      '<div class="block"><p class="sub">' + esc(u().vSession) + '</p><div class="vgrid one">' + V.session.map(ytCard).join("") + "</div></div>" +
-      notes(V.notes);
+      '<div class="block"><p class="sub">' + esc(u().vSession) + '</p><div class="vgrid one">' + V.session.map(ytCard).join("") + "</div></div>";
     return section("video", "sec-dark", u().nav.video, body);
   }
 
@@ -198,8 +182,7 @@
     allPhotos = [];
     var body = '<div class="block"><p class="sub">' + esc(u().pressPhotos) + '</p><div class="pgrid cols-3">' + P.press.map(photoFig).join("") + "</div></div>" +
       '<div class="block"><p class="sub">' + esc(u().morePhotos) + '</p><div class="pgrid cols-4">' + P.more.map(photoFig).join("") + "</div>" +
-      '<p class="dl-all"><a class="btn btn-primary" href="' + esc(P.folder) + '" target="_blank" rel="noopener">' + esc(u().downloadAll) + "</a></p></div>" +
-      notes(P.notes);
+      '<p class="dl-all"><a class="btn btn-primary" href="' + esc(P.folder) + '" target="_blank" rel="noopener">' + esc(u().downloadAll) + "</a></p></div>";
     return section("photos", "sec-dark", u().nav.photos, body);
   }
 
@@ -216,8 +199,7 @@
     }).join("");
     var body = '<div class="block"><p class="sub">' + esc(u().articles) + '</p><ul class="articles">' + P.featured.map(article).join("") + "</ul></div>" +
       '<div class="block"><p class="sub">' + esc(u().latest) + '</p><ul class="articles">' + P.latest.map(article).join("") + "</ul></div>" +
-      '<div class="block"><p class="sub">' + esc(u().reviews) + '</p><div class="reviews">' + reviews + "</div></div>" +
-      notes(P.notes);
+      '<div class="block"><p class="sub">' + esc(u().reviews) + '</p><div class="reviews">' + reviews + "</div></div>";
     return section("press", "", u().nav.press, body);
   }
 
@@ -237,7 +219,7 @@
       body += '<div class="block"><p class="sub">' + esc(x.dates) + '</p><div class="table-wrap"><table class="stack"><thead><tr><th>' +
         esc(x.thDate) + "</th><th>" + esc(x.thHall) + "</th><th>" + esc(x.thCity) + "</th></tr></thead><tbody>" + d + "</tbody></table></div></div>";
     }
-    return section("live", "sec-soft", u().nav.live, body + notes(L.notes));
+    return section("live", "sec-soft", u().nav.live, body);
   }
 
   function technical() {
@@ -253,7 +235,7 @@
       return "<div><dt>" + esc(t(m.label)) + "</dt><dd>" + esc(t(m.text)) + "</dd></div>";
     }).join("") + "</dl></div>";
     body += '<div class="block"><p class="sub">' + esc(x.setup) + '</p><p class="measure">' + esc(t(T.setup)) + "</p></div>";
-    return section("technical", "", u().nav.technical, body + notes(T.notes));
+    return section("technical", "", u().nav.technical, body);
   }
 
   function contacts() {
@@ -266,20 +248,19 @@
       return '<a class="btn btn-small" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + "</a>";
     }).join("");
     var body = '<div class="block"><ul class="people">' + people + "</ul></div>" +
-      '<div class="block"><p class="sub" style="color:#cfe0d4">' + esc(u().socials) + '</p><div class="socials">' + socials + "</div></div>" + notes(C.notes);
+      '<div class="block"><p class="sub" style="color:#cfe0d4">' + esc(u().socials) + '</p><div class="socials">' + socials + "</div></div>";
     return section("contacts", "sec-green", u().nav.contacts, body);
   }
 
   function foot() {
     var x = u();
     return "<p>© " + new Date(E.updated).getFullYear() + " " + esc(E.artist) + ". " + esc(x.footRights) + "</p>" +
-      "<p>" + esc(x.footUpdated) + ": " + fmtDate(E.updated) + (E.review ? ". " + esc(x.footDraft) : "") + "</p>";
+      "<p>" + esc(x.footUpdated) + ": " + fmtDate(E.updated) + (E.draft ? ". " + esc(x.footDraft) : "") + "</p>";
   }
 
   /* ---------- Desenhar e ligar eventos ---------- */
   function render() {
     document.documentElement.lang = state.lang === "pt" ? "pt-PT" : "en";
-    document.body.classList.toggle("review", state.review);
     document.getElementById("bar").innerHTML = bar();
     document.getElementById("main").innerHTML = hero() + pitch() + bios() + music() + video() + photos() + press() + live() + technical() + contacts();
     document.getElementById("foot").innerHTML = foot();
@@ -340,13 +321,12 @@
   }
 
   document.addEventListener("click", function (ev) {
-    var el = ev.target.closest("[data-lang],[data-bio],[data-yt],[data-photo],#notes-toggle,#copy-bio,#lb-close,#lb-prev,#lb-next");
+    var el = ev.target.closest("[data-lang],[data-bio],[data-yt],[data-photo],#copy-bio,#lb-close,#lb-prev,#lb-next");
     if (!el) { if (ev.target === lb) closeLb(); return; }
     if (el.hasAttribute("data-lang")) { state.lang = el.getAttribute("data-lang"); render(); }
     else if (el.hasAttribute("data-bio")) { state.bio = el.getAttribute("data-bio"); var y = window.scrollY; render(); window.scrollTo(0, y); document.getElementById("tab-" + state.bio).focus({ preventScroll: true }); }
     else if (el.hasAttribute("data-yt")) playVideo(el);
     else if (el.hasAttribute("data-photo")) showPhoto(+el.getAttribute("data-photo"));
-    else if (el.id === "notes-toggle") { state.review = !state.review; document.body.classList.toggle("review", state.review); el.setAttribute("aria-pressed", state.review); }
     else if (el.id === "copy-bio") copyBio();
     else if (el.id === "lb-close") closeLb();
     else if (el.id === "lb-prev") showPhoto(lbIndex - 1);

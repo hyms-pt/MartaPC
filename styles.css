@@ -62,8 +62,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .seg { display: inline-flex; border: 1px solid #c9ccd3; border-radius: 56px; overflow: hidden; }
 .seg button { background: none; border: 0; padding: 6px 13px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .seg button[aria-pressed="true"] { background: var(--purple); color: var(--white); }
-.notes-toggle, .old-link { background: none; border: 1px dashed var(--note-line); color: #7a5a12; border-radius: 56px; padding: 6px 13px; font-size: 13px; font-weight: 600; white-space: nowrap; text-decoration: none; line-height: 1.5; }
-.notes-toggle[aria-pressed="true"] { background: var(--note-bg); border-style: solid; }
+.old-link { background: none; border: 1px solid #c9ccd3; color: var(--muted); border-radius: 56px; padding: 6px 13px; font-size: 13px; font-weight: 600; white-space: nowrap; text-decoration: none; line-height: 1.5; }
 
 /* ---------- Botões ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 2px solid var(--purple); border-radius: 56px; background: var(--purple); color: var(--white); font-weight: 500; font-size: 15px; text-decoration: none; white-space: nowrap; }
@@ -115,11 +114,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lead-quote footer { font-size: 16px; font-weight: 500; }
 
 /* ---------- Notas de revisão ---------- */
-.note { margin: 28px auto 0; padding: 14px 16px 14px 18px; background: var(--note-bg); color: #2a2208; border: 1.5px dashed var(--note-line); border-radius: 8px; font-size: 14px; line-height: 1.5; max-width: 80ch; text-align: left; }
-.note strong { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; }
-.note ul { margin: 0; padding-left: 18px; }
-.note li + li { margin-top: 6px; }
-body:not(.review) .note { display: none; }
 
 /* ---------- Biografia ---------- */
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
@@ -186,7 +180,7 @@ body:not(.review) .note { display: none; }
 
 /* ---------- Fotografia: grelha justificada, de ponta a ponta ---------- */
 .sec-photos { padding-left: 0; padding-right: 0; padding-bottom: 0; }
-.sec-photos .note, .sec-photos .dl-all { margin-left: var(--pad); margin-right: var(--pad); }
+.sec-photos .dl-all { margin-left: var(--pad); margin-right: var(--pad); }
 .jgrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0 6px; }
 .jp { --rowh: 300px; margin: 0; position: relative; flex-grow: calc(var(--r) * 100); flex-basis: calc(var(--r) * var(--rowh)); max-width: calc(var(--r) * var(--rowh) * 1.8); overflow: hidden; background: #111; }
 .jp button { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
@@ -283,7 +277,7 @@ td { padding: 14px 16px 14px 0; border-bottom: 1px solid rgba(255,255,255,.22); 
   .jp { --rowh: 190px; }
   .jp figcaption b { display: none; }
   .jp figcaption { padding: 20px 8px 7px; font-size: 11px; }
-  .notes-toggle span, .old-link { display: none; }
+  .old-link { display: none; }
   .bar { gap: 10px; }
   .lightbox[open] { grid-template-columns: 40px minmax(0, 1fr) 40px; }
 }

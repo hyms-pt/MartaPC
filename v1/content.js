@@ -4,37 +4,30 @@
   Fonte: "EPK (template)_editavel.docx" (Drive, relido a 09/12/2026), pasta "Fotos MPC_EPK",
   documento "PRESS QUOTES" e respostas da Marta de 09/12/2026.
   - en: tradução da Addon.is, por aprovar pela Marta.
-  - pt: texto do documento da Marta, só com duas gralhas corrigidas (assinaladas nas notas).
-  - notes: dúvidas para a Marta/Catarina. Só aparecem com "review: true".
-  Antes de lançar: pôr review em false e retirar o noindex (ver README).
+  - pt: texto do documento da Marta, só com duas gralhas corrigidas.
+  Antes de lançar: pôr draft em false e retirar o noindex (ver README).
 */
 window.EPK = {
-  review: true,        // mostra o botão das notas de revisão
-  reviewOpen: false,   // as notas começam escondidas
+  draft: true,         // mostra "Rascunho para aprovação" no rodapé
   updated: "2026-12-09",
   artist: "Marta Pereira da Costa",
 
   hero: {
     tagline: { en: "Portuguese guitar: Fado, jazz & world music", pt: "Guitarra portuguesa: Fado, jazz e world music" },
     photo: "mpc-horizontal",
-    credit: "Isabel Pinto",
-    notes: []
+    credit: "Isabel Pinto"
   },
 
   listen: {
     links: [
       { label: "Spotify", url: "https://open.spotify.com/artist/7uWRMlluoCcx4sWX8Ccyz0" },
       { label: "Apple Music", url: "https://music.apple.com/pt/artist/marta-pereira-da-costa/694165368" }
-    ],
-    notes: [
-      "Bandcamp: procurámos e não encontrámos nenhuma página tua. Ficam Spotify e Apple Music."
     ]
   },
 
   pitch: {
     en: "Marta Pereira da Costa breaks down barriers and bridges borders, giving her Portuguese guitar a voice and bringing Fado together with other colours and sounds. She takes Fado to the world and brings the world to Fado.",
-    pt: "Marta Pereira da Costa quebra barreiras, unindo fronteiras, dando voz à sua guitarra portuguesa e juntando o Fado a outras cores e sonoridades. Leva o Fado ao Mundo e traz o Mundo para o Fado.",
-    notes: []
+    pt: "Marta Pereira da Costa quebra barreiras, unindo fronteiras, dando voz à sua guitarra portuguesa e juntando o Fado a outras cores e sonoridades. Leva o Fado ao Mundo e traz o Mundo para o Fado."
   },
 
   bios: {
@@ -97,10 +90,7 @@ window.EPK = {
     quote: {
       en: "I know I play with great passion, and that is my truth.",
       pt: "Sei que toco com muita paixão e essa é a minha verdade."
-    },
-    notes: [
-      "O inglês do pitch, das bios, da formação e da ficha técnica é tradução nossa. Precisa da tua aprovação."
-    ]
+    }
   },
 
   lineup: {
@@ -145,8 +135,7 @@ window.EPK = {
           pt: "Formou-se com vários músicos, viveu em Nova Iorque, onde gravou o álbum de estreia “East 97th”, tocou com os Dead Combo (2018–2020) e dá aulas na Escola de Jazz Luiz Villas-Boas (Hot Clube de Portugal). É membro dos Club Makumba e colabora com Marta Pereira da Costa e com o Isabel Rato Quinteto."
         }
       }
-    ],
-    notes: []
+    ]
   },
 
   music: {
@@ -164,8 +153,7 @@ window.EPK = {
       { label: { en: "Credits", pt: "Créditos" },
         value: { en: "Marta Pereira da Costa, Portuguese guitar. Ivan Melon Lewis, piano and production. Recorded in Madrid. Independent release.",
                  pt: "Marta Pereira da Costa, guitarra portuguesa. Ivan Melon Lewis, piano e produção. Gravado em Madrid. Edição independente." } }
-    ],
-    notes: []
+    ]
   },
 
   video: {
@@ -179,8 +167,7 @@ window.EPK = {
     ],
     session: [
       { id: "mWBZXDp36Yw", title: { en: "Highlights from Moods, Zurich", pt: "Highlights no Moods, Zurique" }, channel: "Marta Pereira da Costa" }
-    ],
-    notes: []
+    ]
   },
 
   photos: {
@@ -220,9 +207,6 @@ window.EPK = {
         credit: "Hajdu János / Magyar Zene Háza" },
       { key: "theatre-from-stage-2019", drive: "1rLit4KL2aeciBsA9KG8cJAJ21Jxy9Qx0", w: 1989, h: 1177,
         name: { en: "Teatro Circo, Braga", pt: "Teatro Circo, Braga" }, credit: "André Henriques (Barata)" }
-    ],
-    notes: [
-      "Montreux Jazz Festival China e Blue Note São Paulo estão creditadas a “Ashlley”. Qual é o apelido?"
     ]
   },
 
@@ -263,9 +247,6 @@ window.EPK = {
         url: "https://rollingstoneindia.com/fado-guitar-marta-pereira-da-costa-interview/" },
       { quote: "Marta is a prolific artist, she composes from the heart.", source: "Diplomatic Press Agency", country: { en: "Hungary", pt: "Hungria" }, year: 2025,
         url: "https://press.agency/marta-pereira-da-costa-the-soul-of-the-portuguese-guitar-at-the-house-of-music-in-budapest/" }
-    ],
-    notes: [
-      "Usámos os nomes, os anos e a redação do teu documento “PRESS QUOTES”, de onde vêm também as citações da All Arts WNET e do East Bay Times. As citações longas ficam numa frase."
     ]
   },
 
@@ -322,10 +303,7 @@ window.EPK = {
     setup: {
       en: "Set-up: 90 minutes, without lighting. Soundcheck: 90 to 120 minutes. Average times, depending on the format.",
       pt: "Montagem 90 minutos, sem iluminação. Soundcheck 90 a 120 minutos. Tempos médios consoante o formato."
-    },
-    notes: [
-      "Os riders são enviados a pedido, pela produção. Cláudia, confirmas que os pedidos vão para o teu email e que tens os PDF prontos por formato?"
-    ]
+    }
   },
 
   contacts: {
@@ -339,9 +317,6 @@ window.EPK = {
       { label: "YouTube", url: "https://www.youtube.com/@martacosta82" },
       { label: "TikTok", url: "https://www.tiktok.com/@marta.guitarra" },
       { label: "Website", url: "https://www.martapereiradacosta.com" }
-    ],
-    notes: [
-      "Booking e imprensa ficam com o info@ por agora. Sugerimos criar mais tarde um booking@ que entregue na mesma caixa, sem mudar mais nada."
     ]
   }
 };

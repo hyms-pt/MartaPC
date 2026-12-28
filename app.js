@@ -4,7 +4,7 @@
   var E = window.EPK;
   // Abre em português para quem tem o browser em português; em inglês para todos os outros.
   var browserPt = /^pt/i.test((navigator.language || "") + "");
-  var state = { lang: browserPt ? "pt" : "en", bio: "short", album: 0, review: !!E.review && E.reviewOpen !== false };
+  var state = { lang: browserPt ? "pt" : "en", bio: "short", album: 0 };
   // Dentro de uma pré-visualização em moldura (ex.: artefacto do Claude) os players externos são bloqueados.
   var framed = false;
   try { framed = window.self !== window.top; } catch (e) { framed = true; }
@@ -13,7 +13,7 @@
     en: {
       nav: { bio: "Biography", music: "Music", video: "Video", photos: "Photography", press: "Press", live: "Live", technical: "Technical rider", contacts: "Contacts" },
       watch: "Watch live", listen: "Listen", contact: "Contacts",
-      photoBy: "Photo", notesBtn: "Review notes", notesTitle: "Por confirmar com a Marta", oldVersion: "Versão anterior",
+      photoBy: "Photo", oldVersion: "Versão anterior",
       words: "words", copy: "Copy this bio", copied: "Copied", copyFail: "Select the text and copy it",
       lineup: "Line-up", playAlbum: "Listen to this album", playing: "Playing below", cover: "Cover photo", openSpotify: "Open in Spotify",
       onYouTube: "Watch on YouTube", play: "Play",
@@ -27,7 +27,7 @@
     pt: {
       nav: { bio: "Biografia", music: "Música", video: "Vídeo", photos: "Fotografia", press: "Imprensa", live: "Ao vivo", technical: "Ficha técnica", contacts: "Contactos" },
       watch: "Ver ao vivo", listen: "Ouvir", contact: "Contactos",
-      photoBy: "Fotografia", notesBtn: "Notas de revisão", notesTitle: "Por confirmar com a Marta", oldVersion: "Versão anterior",
+      photoBy: "Fotografia", oldVersion: "Versão anterior",
       words: "palavras", copy: "Copiar esta bio", copied: "Copiada", copyFail: "Seleciona o texto e copia",
       lineup: "Formação", playAlbum: "Ouvir este álbum", playing: "A tocar em baixo", cover: "Fotografia da capa", openSpotify: "Abrir no Spotify",
       onYouTube: "Ver no YouTube", play: "Reproduzir",
@@ -51,18 +51,6 @@
     var d = new Date(iso + "T12:00:00");
     return d.toLocaleDateString(state.lang === "pt" ? "pt-PT" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
   }
-  function notes() {
-    var list = [];
-    for (var i = 0; i < arguments.length; i++) if (arguments[i]) list = list.concat(arguments[i]);
-    if (!list.length) return "";
-    return '<aside class="note"><strong>' + esc(u().notesTitle) + "</strong><ul>" +
-      list.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></aside>";
-  }
-  function countNotes() {
-    var n = 0;
-    Object.keys(E).forEach(function (k) { if (E[k] && E[k].notes) n += E[k].notes.length; });
-    return n;
-  }
   function photoSrc(key, size) { return "assets/photos/" + key + "-" + size + ".jpg"; }
   function driveView(id) { return "https://drive.google.com/file/d/" + id + "/view"; }
   function wordmark(tag, cls, attrs) {
@@ -78,11 +66,7 @@
     var tools = '<div class="seg" role="group" aria-label="Language">' +
       '<button type="button" data-lang="en" aria-pressed="' + (state.lang === "en") + '">EN</button>' +
       '<button type="button" data-lang="pt" aria-pressed="' + (state.lang === "pt") + '">PT</button></div>';
-    if (E.review) {
-      tools += '<button type="button" class="notes-toggle" id="notes-toggle" aria-pressed="' + state.review + '">' +
-        "<span>" + esc(u().notesBtn) + " </span>(" + countNotes() + ")</button>" +
-        '<a class="old-link" href="v1/index.html">' + esc(u().oldVersion) + "</a>";
-    }
+    if (E.draft) tools += '<a class="old-link" href="/v1">' + esc(u().oldVersion) + "</a>";
     return wordmark("a", "wm-bar", ' href="#top"') +
       '<nav class="bar-nav" aria-label="Sections">' + links + "</nav>" +
       '<div class="bar-tools">' + tools + "</div>";
@@ -105,7 +89,7 @@
     var b = band("pitch");
     return '<section class="band band-pitch on-dark" id="pitch">' +
       (b.photo ? '<img class="band-img" src="' + photoSrc(b.photo, "lg") + '" alt="" loading="lazy">' : "") +
-      '<div class="shade"></div><div class="band-in"><p class="pitch">' + esc(t(E.pitch)) + "</p>" + notes(E.hero.notes, E.pitch.notes) + "</div>" +
+      '<div class="shade"></div><div class="band-in"><p class="pitch">' + esc(t(E.pitch)) + "</p>" + "</div>" +
       (b.credit ? '<span class="credit">' + esc(u().photoBy) + ": " + esc(b.credit) + "</span>" : "") + "</section>";
   }
 
@@ -133,9 +117,9 @@
       '<div class="bio-tools"><button type="button" class="btn btn-line btn-small" id="copy-bio">' + esc(u().copy) + "</button>" +
       '<span class="copied" id="copy-status" role="status"></span></div>' +
       '<blockquote class="quote"><p>“' + esc(t(B.quote)) + '”</p><cite>' + esc(E.artist) + "</cite></blockquote>" +
-      notes(B.notes) + "</div></div></div></section>" +
+      "</div></div></div></section>" +
       '<section class="sec sec-soft" id="lineup"><div class="in"><h2>' + esc(u().lineup) + '</h2><div class="members">' + members + "</div>" +
-      notes(E.lineup.notes) + "</div></section>";
+      "</div></section>";
   }
 
   function playerHtml() {
@@ -165,7 +149,7 @@
       '<div class="albums">' + albums + "</div>" +
       '<p class="single">' + esc(t(M.single)) + "</p>" +
       '<div class="player" id="player">' + playerHtml() + "</div>" +
-      '<div class="links">' + links + "</div>" + notes(E.listen.notes, M.notes) + "</div></section>";
+      '<div class="links">' + links + "</div>" + "</div></section>";
   }
 
   function ytCard(v) {
@@ -182,7 +166,7 @@
       return '<h3 class="sub">' + esc(t(g.label)) + '</h3><div class="vgrid">' + g.items.map(ytCard).join("") + "</div>";
     }).join("");
     return '<section class="sec sec-black on-dark" id="video"><div class="in"><h2>' + esc(u().nav.video) + "</h2>" +
-      '<div class="vfeat">' + V.featured.map(ytCard).join("") + "</div>" + groups + notes(V.notes) + "</div></section>";
+      '<div class="vfeat">' + V.featured.map(ytCard).join("") + "</div>" + groups + "</div></section>";
   }
 
   var allPhotos = [];
@@ -200,7 +184,6 @@
       return '<h3 class="sub">' + esc(t(g.label)) + '</h3><div class="jgrid">' + g.items.map(photoFig).join("") + "</div>";
     }).join("");
     return '<section class="sec sec-photos" id="photos"><h2>' + esc(u().nav.photos) + "</h2>" + groups +
-      notes(P.notes) +
       '<p class="dl-all"><a class="btn" href="' + esc(P.folder) + '" target="_blank" rel="noopener">' + esc(u().downloadAll) + "</a></p></section>";
   }
 
@@ -220,7 +203,7 @@
       '<div class="shade"></div><div class="band-in"><h2>' + esc(u().nav.press) + "</h2>" + quoteHtml(P.reviews[0], "lead-quote") + "</div>" +
       (b.credit ? '<span class="credit">' + esc(u().photoBy) + ": " + esc(b.credit) + "</span>" : "") + "</section>" +
       '<section class="sec"><div class="quotes">' + P.reviews.slice(1).map(function (r) { return quoteHtml(r, "pq"); }).join("") + "</div></section>" +
-      '<section class="sec sec-soft"><div class="in"><h3 class="sub">' + esc(u().articles) + '</h3><div class="arts">' + arts + "</div>" + notes(P.notes) + "</div></section>";
+      '<section class="sec sec-soft"><div class="in"><h3 class="sub">' + esc(u().articles) + '</h3><div class="arts">' + arts + "</div>" + "</div></section>";
   }
 
   function live() {
@@ -238,7 +221,7 @@
     }
     return '<section class="band band-live on-dark" id="live">' +
       (b.photo ? '<img class="band-img" src="' + photoSrc(b.photo, "lg") + '" alt="" loading="lazy">' : "") +
-      '<div class="shade"></div><div class="band-in"><h2>' + esc(x.formats) + '</h2><div class="formats">' + cards + "</div>" + dates + notes(L.notes) + "</div>" +
+      '<div class="shade"></div><div class="band-in"><h2>' + esc(x.formats) + '</h2><div class="formats">' + cards + "</div>" + dates + "</div>" +
       (b.credit ? '<span class="credit">' + esc(x.photoBy) + ": " + esc(b.credit) + "</span>" : "") + "</section>";
   }
 
@@ -253,7 +236,7 @@
     body += '<h3 class="sub">' + esc(x.minimum) + '</h3><dl class="reqs">' + T.minimum.map(function (m) {
       return "<div><dt>" + esc(t(m.label)) + "</dt><dd>" + esc(t(m.text)) + "</dd></div>";
     }).join("") + '</dl><p class="setup">' + esc(t(T.setup)) + "</p>";
-    return '<section class="sec sec-soft" id="technical"><div class="in"><h2>' + esc(x.nav.technical) + "</h2>" + body + notes(T.notes) + "</div></section>";
+    return '<section class="sec sec-soft" id="technical"><div class="in"><h2>' + esc(x.nav.technical) + "</h2>" + body + "</div></section>";
   }
 
   function contacts() {
@@ -266,19 +249,18 @@
       return '<a class="btn btn-line btn-small" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + "</a>";
     }).join("");
     return '<section class="sec sec-purple on-dark" id="contacts"><div class="in"><h2>' + esc(u().nav.contacts) + '</h2><ul class="people">' + people + "</ul>" +
-      '<h3 class="sub">' + esc(u().socials) + '</h3><div class="links" style="margin-top:0">' + socials + "</div>" + notes(C.notes) + "</div></section>";
+      '<h3 class="sub">' + esc(u().socials) + '</h3><div class="links" style="margin-top:0">' + socials + "</div>" + "</div></section>";
   }
 
   function foot() {
     var x = u();
     return "<p>© " + new Date(E.updated).getFullYear() + " " + esc(E.artist) + ". " + esc(x.footRights) + "</p>" +
-      "<p>" + esc(x.footUpdated) + ": " + fmtDate(E.updated) + (E.review ? ". " + esc(x.footDraft) : "") + "</p>";
+      "<p>" + esc(x.footUpdated) + ": " + fmtDate(E.updated) + (E.draft ? ". " + esc(x.footDraft) : "") + "</p>";
   }
 
   /* ---------- Desenhar e ligar eventos ---------- */
   function render() {
     document.documentElement.lang = state.lang === "pt" ? "pt-PT" : "en";
-    document.body.classList.toggle("review", state.review);
     document.getElementById("bar").innerHTML = bar();
     document.getElementById("main").innerHTML = hero() + pitch() + bios() + music() + video() + photos() + press() + live() + technical() + contacts();
     document.getElementById("foot").innerHTML = foot();
@@ -340,14 +322,13 @@
   }
 
   document.addEventListener("click", function (ev) {
-    var el = ev.target.closest("[data-lang],[data-bio],[data-album],[data-yt],[data-photo],#notes-toggle,#copy-bio,#lb-close,#lb-prev,#lb-next");
+    var el = ev.target.closest("[data-lang],[data-bio],[data-album],[data-yt],[data-photo],#copy-bio,#lb-close,#lb-prev,#lb-next");
     if (!el) { if (ev.target === lb) closeLb(); return; }
     if (el.hasAttribute("data-lang")) { state.lang = el.getAttribute("data-lang"); keepScroll(render); }
     else if (el.hasAttribute("data-bio")) { state.bio = el.getAttribute("data-bio"); keepScroll(render); document.getElementById("tab-" + state.bio).focus({ preventScroll: true }); }
     else if (el.hasAttribute("data-album")) { state.album = +el.getAttribute("data-album"); keepScroll(render); }
     else if (el.hasAttribute("data-yt")) playVideo(el);
     else if (el.hasAttribute("data-photo")) showPhoto(+el.getAttribute("data-photo"));
-    else if (el.id === "notes-toggle") { state.review = !state.review; document.body.classList.toggle("review", state.review); el.setAttribute("aria-pressed", state.review); }
     else if (el.id === "copy-bio") copyBio();
     else if (el.id === "lb-close") closeLb();
     else if (el.id === "lb-prev") showPhoto(lbIndex - 1);
