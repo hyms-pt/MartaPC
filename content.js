@@ -2,14 +2,14 @@
   Marta Pereira da Costa — EPK
   Todo o conteúdo da página está neste ficheiro. Para alterar um texto, muda-o aqui.
   Fonte: "EPK (template)_editavel.docx" (Drive, relido a 09/12/2026), pasta "Fotos MPC_EPK",
-  documento "PRESS QUOTES" e respostas da Marta de 09/12 e de 28/12/2026.
-  - en: tradução da Addon.is, por aprovar pela Marta.
+  documento "PRESS QUOTES" e respostas da Marta de 09/12, 28/12 e 30/12/2026.
+  - en: tradução da Addon.is, aprovada pela Marta a 30/12/2026.
   - pt: texto do documento da Marta, só com duas gralhas corrigidas.
-  Antes de lançar: pôr draft em false e retirar o noindex (ver README).
+  A página está fora dos motores de busca (noindex). Para a abrir, ver README.
 */
 window.EPK = {
-  draft: true,         // mostra "Rascunho para aprovação" no rodapé e o link "Versão anterior"
-  updated: "2026-12-28",
+  draft: false,        // mostra "Rascunho para aprovação" no rodapé
+  updated: "2026-12-30",
   artist: "Marta Pereira da Costa",
 
   hero: {
@@ -158,7 +158,7 @@ window.EPK = {
       },
       {
         id: "marta-pereira-da-costa", title: "Marta Pereira da Costa", year: 2016,
-        cover: "first-album-cover", coverCredit: "",
+        cover: "first-album-cover", coverCredit: "Rui Aguiar",
         spotifyAlbumId: "7F8cKZhSaxXt4l7mZ60rXs",
         line: { en: "Debut album, released in 2016 by Warner Music Portugal.",
                 pt: "Primeiro álbum, editado em 2016 pela Warner Music Portugal." },
@@ -207,10 +207,26 @@ window.EPK = {
             name: { en: "Portrait", pt: "Retrato" }, credit: "Isabel Pinto" },
           { key: "portrait-8338", drive: "1kF1wgH-iT2fUqzWJMR_dCV_goqTvYfTE", w: 4480, h: 6720,
             name: { en: "Portrait", pt: "Retrato" }, credit: "Isabel Pinto" },
+          { key: "portrait-0069", drive: "1jYT6IEaaTHhUB_qO5beEmRQHQoAMpyGD", w: 4480, h: 5056,
+            name: { en: "Portrait", pt: "Retrato" }, credit: "Isabel Pinto" },
+          { key: "portrait-7087", drive: "1ah7Rkc0BCUjB6Eu0N3mYQo2e1cWmLrLu", w: 4480, h: 6720,
+            name: { en: "Portrait", pt: "Retrato" }, credit: "Isabel Pinto" },
+          { key: "portrait-8633", drive: "1v8mJgHn29Z14_Q1tbBUWfa5kJ2dIRXVA", w: 4480, h: 6720,
+            name: { en: "Portrait", pt: "Retrato" }, credit: "Isabel Pinto" },
+          { key: "ducout-green", drive: "1VVAJbUv-v4TDNFMEkHAOpzKhcERfqIaS", w: 10800, h: 7200,
+            name: { en: "Portrait", pt: "Retrato" }, credit: "Frederic Ducout" },
+          { key: "jorge-simao-studio", drive: "1ALW3lLkb6Gad-PMaF7y-iMy9sSU2RDcm", w: 3744, h: 5386,
+            name: { en: "Portrait", pt: "Retrato" }, credit: "Jorge Simão" },
+          // a página mostra o enquadramento que a Marta escolheu; o download é a versão grande, sem corte
+          { key: "rui-aguiar-red", drive: "1utC5krlMyJwuVR3UKbk4VgiJPhCfEVxL", w: 3280, h: 3688,
+            name: { en: "Portrait", pt: "Retrato" }, credit: "Rui Aguiar" }
+        ] },
+      { id: "covers", label: { en: "Album covers", pt: "Capas dos discos" },
+        items: [
           { key: "sem-palavras-cover", drive: "1ZZiFVh5kdlu4X_KjiMNhPJTCKS9Lxagp", w: 1080, h: 1080,
             name: { en: "“Sem Palavras” album cover", pt: "Capa do álbum “Sem Palavras”" }, credit: "Maria Rita" },
           { key: "first-album-cover", drive: null, w: 894, h: 886,
-            name: { en: "“Marta Pereira da Costa” album cover", pt: "Capa do álbum “Marta Pereira da Costa”" }, credit: "" }
+            name: { en: "“Marta Pereira da Costa” album cover", pt: "Capa do álbum “Marta Pereira da Costa”" }, credit: "Rui Aguiar" }
         ] },
       { id: "live", label: { en: "Live", pt: "Ao vivo" },
         items: [
@@ -298,8 +314,8 @@ window.EPK = {
     riderFiles: [],        // { label: { en: "", pt: "" }, url: "" }
     hospitalityFile: null, // { url: "" }
     onRequest: {
-      text: { en: "The full technical rider (input list, stage plot, monitors) and the hospitality rider are sent on request.",
-              pt: "O rider técnico completo (input list, stage plot, monitores) e o rider de hospitalidade são enviados a pedido." },
+      text: { en: "The full technical rider (input list, stage plot, monitors) and the hospitality rider are adapted to each request. Ask production for yours.",
+              pt: "O rider técnico completo (input list, stage plot, monitores) e o rider de hospitalidade são adaptados a cada pedido. Peça-os à produção." },
       name: "Cláudia Figueiredo", role: { en: "Production", pt: "Produção" }, email: "claudia@bring-it-on.music"
     },
     minimum: [

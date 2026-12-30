@@ -13,7 +13,7 @@
     en: {
       nav: { bio: "Biography", music: "Music", video: "Video", photos: "Photography", press: "Press", live: "Live", technical: "Technical rider", contacts: "Contacts" },
       watch: "Watch live", listen: "Listen", contact: "Contacts",
-      photoBy: "Photo", oldVersion: "Versão anterior",
+      photoBy: "Photo",
       words: "words", copy: "Copy this bio", copied: "Copied", copyFail: "Select the text and copy it",
       lineup: "Line-up", playAlbum: "Listen to this album", playing: "Playing below", cover: "Cover photo", openSpotify: "Open in Spotify",
       onYouTube: "Watch on YouTube", play: "Play",
@@ -27,7 +27,7 @@
     pt: {
       nav: { bio: "Biografia", music: "Música", video: "Vídeo", photos: "Fotografia", press: "Imprensa", live: "Ao vivo", technical: "Ficha técnica", contacts: "Contactos" },
       watch: "Ver ao vivo", listen: "Ouvir", contact: "Contactos",
-      photoBy: "Fotografia", oldVersion: "Versão anterior",
+      photoBy: "Fotografia",
       words: "palavras", copy: "Copiar esta bio", copied: "Copiada", copyFail: "Seleciona o texto e copia",
       lineup: "Formação", playAlbum: "Ouvir este álbum", playing: "A tocar em baixo", cover: "Fotografia da capa", openSpotify: "Abrir no Spotify",
       onYouTube: "Ver no YouTube", play: "Reproduzir",
@@ -66,7 +66,6 @@
     var tools = '<div class="seg" role="group" aria-label="Language">' +
       '<button type="button" data-lang="en" aria-pressed="' + (state.lang === "en") + '">EN</button>' +
       '<button type="button" data-lang="pt" aria-pressed="' + (state.lang === "pt") + '">PT</button></div>';
-    if (E.draft) tools += '<a class="old-link" href="/v1">' + esc(u().oldVersion) + "</a>";
     return wordmark("a", "wm-bar", ' href="#top"') +
       '<nav class="bar-nav" aria-label="Sections">' + links + "</nav>" +
       '<div class="bar-tools">' + tools + "</div>";
@@ -181,7 +180,7 @@
     var P = E.photos;
     allPhotos = [];
     var groups = P.groups.map(function (g) {
-      return '<h3 class="sub">' + esc(t(g.label)) + '</h3><div class="jgrid">' + g.items.map(photoFig).join("") + "</div>";
+      return '<h3 class="sub">' + esc(t(g.label)) + '</h3><div class="jgrid jgrid-' + esc(g.id) + '">' + g.items.map(photoFig).join("") + "</div>";
     }).join("");
     return '<section class="sec sec-photos" id="photos"><h2>' + esc(u().nav.photos) + "</h2>" + groups +
       '<p class="dl-all"><a class="btn" href="' + esc(P.folder) + '" target="_blank" rel="noopener">' + esc(u().downloadAll) + "</a></p></section>";
